@@ -19,7 +19,7 @@ on:
 jobs:
   linux-build:
     timeout-minutes: 20
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
 
     strategy:
       matrix:
