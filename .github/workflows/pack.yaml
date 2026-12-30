@@ -44,7 +44,7 @@ env:
 
 jobs:
   metadata:
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     outputs:
       tags: ${{ steps.metadata.outputs.tags }}
       labels: ${{ steps.metadata.outputs.labels }}
@@ -125,7 +125,7 @@ jobs:
 
   build:
     needs: metadata
-    runs-on: ${{ matrix.runner == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.runner == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.runner == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER_ARM_2204 || matrix.runner }}
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -221,7 +221,7 @@ jobs:
     needs:
       - metadata
       - build
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     steps:
       - name: Download Digests
         uses: actions/download-artifact@v4
@@ -266,7 +266,7 @@ jobs:
     if: ${{ github.event_name != 'pull_request' }}
     needs:
       - merge
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     timeout-minutes: 10
     steps:
       - name: Checkout
